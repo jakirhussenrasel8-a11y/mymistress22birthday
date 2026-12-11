@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", "Hind Siliguri", Georgia, serif;
+  --color-canvas: #fffbf9;
+  --color-blush: #fdf2f4;
+  --color-rose-gold: #b74d63;
+  --color-rose-deep: #96384d;
+  --color-ink: #2d161d;
+  --color-ink-muted: #6d4c56;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fffbf9;
+    color: #2d161d;
+    font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(247, 214, 224, 0.45), transparent 40%),
+      radial-gradient(circle at 88% 22%, rgba(252, 232, 222, 0.55), transparent 45%),
+      #fffbf9;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #b74d63;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom compositor-only animations for petals, flames, and smoke */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(42px, 106vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  35% {
+    transform: scaleY(1.08) scaleX(0.92) rotate(3deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.94) scaleX(1.04) rotate(-1deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(8px, -34px, 0) scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: floatPetal linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flameFlicker 1.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Envelope 3D flap */
+.envelope-perspective {
+  perspective: 1200px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+.envelope-flap-open {
+  transform: rotateX(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-petal,
+  .animate-flame,
+  .animate-smoke {
+    animation: none !important;
+  }
+  .envelope-flap {
+    transition: none !important;
+  }
+}
